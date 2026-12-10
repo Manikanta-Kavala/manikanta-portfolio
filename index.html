@@ -1,1 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Manikanta Kavala — final-year ECE student focused on RTL design and verification."
+  />
+  <title>Manikanta Kavala | RTL Design & Verification</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1110;
+      --surface: #111a18;
+      --surface-light: #17221f;
+      --text: #edf4ef;
+      --muted: #a4b4ac;
+      --accent: #8de0b0;
+      --accent-dark: #193d2b;
+      --line: #293832;
+      --max-width: 1080px;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 4%, rgba(84, 150, 106, 0.13), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(var(--max-width), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(41, 56, 50, 0.8);
+      background: rgba(11, 17, 16, 0.86);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 580px;
+      display: grid;
+      align-items: center;
+      padding-block: 6rem 5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 1.25rem 0;
+      font-size: clamp(2.8rem, 7vw, 5.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.065em;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .button-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0b1710;
+    }
+
+    .button-primary:hover {
+      background: #a5edc2;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.5rem;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hero-meta span::before {
+      content: "•";
+      padding-right: 0.5rem;
+      color: var(--accent);
+    }
+
+    section {
+      padding-block: 5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      margin: 0.45rem 0 0;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2rem;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-text strong {
+      color: var(--text);
+    }
+
+    .focus-card,
+    .project-card,
+    .experience-card,
+    .award-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(23, 34, 31, 0.92), rgba(17, 26, 24, 0.8));
+    }
+
+    .focus-card {
+      padding: 1.4rem;
+    }
+
+    .focus-card h3 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+    }
+
+    .focus-card ul {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .focus-card li::before {
+      content: "↗";
+      margin-right: 0.55rem;
+      color: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      padding: 1.5rem;
+    }
+
+    .project-card:first-child {
+      grid-column: 1 / -1;
+      min-height: 245px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+    }
+
+    .project-status {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .project-card h3 {
+      margin: 1rem 0 0.55rem;
+      font-size: 1.3rem;
+      letter-spacing: -0.025em;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .project-card ul {
+      margin: 0.9rem 0 1.2rem;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .project-card li + li {
+      margin-top: 0.35rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #c4d2ca;
+      font-size: 0.75rem;
+    }
+
+    .experience-card {
+      padding: 1.6rem;
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .experience-header h3 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .date {
+      color: var(--accent);
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .experience-card .company {
+      margin: 0.2rem 0 0.8rem;
+      color: var(--muted);
+    }
+
+    .experience-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      padding: 1.25rem;
+      border-left: 2px solid var(--accent);
+      background: rgba(23, 34, 31, 0.55);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .skill-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .award-card {
+      padding: 1.3rem;
+    }
+
+    .award-card .mark {
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+
+    .award-card h3 {
+      margin: 0.65rem 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .award-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact {
+      padding-block: 5rem 6rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin: 0.6rem 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: -0.055em;
+    }
+
+    .contact p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .contact .actions {
+      justify-content: center;
+    }
+
+    footer {
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        min-height: 60px;
+      }
+
+      .nav-links {
+        gap: 0.8rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        min-height: 0;
+        padding-block: 5rem 4rem;
+      }
+
+      section {
+        padding-block: 3.8rem;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 0.8rem;
+      }
+
+      .about-grid,
+      .project-grid,
+      .skills-layout,
+      .beyond-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card:first-child {
+        grid-column: auto;
+      }
+
+      .experience-header {
+        display: block;
+      }
+
+      .date {
+        display: block;
+        margin-top: 0.35rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .wrap {
+        width: min(100% - 1.5rem, var(--max-width));
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        gap: 0.6rem;
+      }
+
+      .nav-links a {
+        font-size: 0.72rem;
+      }
+
+      footer .wrap {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">MK<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <span class="eyebrow">RTL Design · Design Verification</span>
+        <h1>Hi, I’m Manikanta.<br />I build hardware that <em>holds up.</em></h1>
+        <p class="hero-copy">
+          Final-year ECE student at MRIU, class of 2027, building a career in
+          <strong>RTL design and verification</strong>. I write Verilog, then
+          try to break the design with self-checking SystemVerilog testbenches.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="mailto:manikantakavalaofc@gmail.com">Get in touch</a>
+        </div>
+        <div class="hero-meta" aria-label="Profile highlights">
+          <span>ECE · MRIU · 2027</span>
+          <span>APB · AHB · AXI-Lite</span>
+          <span>Open to entry-level roles</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">A little about me</span>
+            <h2>Design it. Verify it. Trust it.</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <p class="about-text">
+            I’m an Electronics and Communication Engineering student at
+            Manav Rachna International Institute of Research and Studies.
+            I’m especially interested in the VLSI work where correctness is
+            measurable: <strong>RTL, bus protocols, clock-domain crossing,
+            assertions, and verification.</strong> My projects combine
+            synthesizable designs with tests that check real behavior—not just
+            whether the code compiles.
+          </p>
+          <aside class="focus-card">
+            <h3>Currently focused on</h3>
+            <ul>
+              <li>RTL design and verification</li>
+              <li>Self-checking testbenches</li>
+              <li>AMBA bus interfaces</li>
+              <li>Entry-level RTL / DV opportunities</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Selected work</span>
+            <h2>Projects</h2>
+          </div>
+          <p>Protocol-focused RTL, tested with directed cases, scoreboards, and assertions.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">01 / BUS INTERFACE</span>
+              <span class="project-status">2026 · Ongoing</span>
+            </div>
+            <h3>APB Slave Interface</h3>
+            <p>
+              A Verilog register bank supporting APB Setup and Access
+              handshaking, wait states, and register read/write behavior.
+            </p>
+            <ul>
+              <li>Verified with 8 directed tests covering address decode, reset, wait states, and data integrity.</li>
+              <li>Added 3 SystemVerilog assertions for protocol and register behavior.</li>
+              <li>Synthesized in Vivado and reviewed LUT and FF utilization.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Verilog</span><span class="tag">SystemVerilog</span>
+              <span class="tag">APB</span><span class="tag">SVA</span><span class="tag">Vivado</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">02 / MEMORY TRANSFER</span>
+              <span class="project-status">2026 · Ongoing</span>
+            </div>
+            <h3>On-Chip Memory Transfer</h3>
+            <p>
+              An AHB-Lite slave memory paired with an AXI-Lite data transformer
+              for pipelined address and data phases.
+            </p>
+            <ul>
+              <li>13 checks passing in Icarus Verilog.</li>
+              <li>Reviewed 5 papers on AXI-to-AHB, AHB-Lite UVM, and AHB-to-APB bridges.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">AHB-Lite</span><span class="tag">AXI-Lite</span>
+              <span class="tag">Icarus Verilog</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-number">03 / CLOCK-DOMAIN CROSSING</span>
+              <span class="project-status">2026</span>
+            </div>
+            <h3>Asynchronous FIFO</h3>
+            <p>
+              An 8 × 8 asynchronous FIFO using Gray-code pointers and
+              two-flop synchronizers to safely transfer data across clock domains.
+            </p>
+            <ul>
+              <li>Scoreboard checked against a reference queue across 6 tests and 2 clock ratios.</li>
+              <li>Covered reset, full, empty, simultaneous read/write, and overflow/underflow conditions.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">CDC</span><span class="tag">Gray code</span>
+              <span class="tag">Scoreboard</span><span class="tag">SystemVerilog</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">What I’ve learned</span>
+            <h2>Experience</h2>
+          </div>
+        </div>
+        <article class="experience-card">
+          <div class="experience-header">
+            <h3>VLSI Design Intern</h3>
+            <span class="date">July 2025 – September 2025</span>
+          </div>
+          <p class="company">Internshala Trainings</p>
+          <ul>
+            <li>Completed training in CMOS logic, FPGA design, RTL simulation, and hardware verification.</li>
+            <li>Built and simulated RTL modules in Vivado.</li>
+            <li>Developed directed testbenches and debugged waveform anomalies.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Tools of the trade</span>
+            <h2>Technical skills</h2>
+          </div>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group">
+            <h3>HDLs & programming</h3>
+            <p>Verilog, SystemVerilog (working knowledge), C (basic)</p>
+          </div>
+          <div class="skill-group">
+            <h3>RTL design</h3>
+            <p>FSM design, synchronous and asynchronous FIFO design, clock-domain crossing, CMOS basics</p>
+          </div>
+          <div class="skill-group">
+            <h3>Verification</h3>
+            <p>Directed and self-checking testbenches, scoreboards, reference queues, waveform debugging, basic SVA</p>
+          </div>
+          <div class="skill-group">
+            <h3>Protocols & tools</h3>
+            <p>AMBA APB, AHB, AXI-Lite · Xilinx Vivado, GTKWave, Icarus Verilog, Git</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Beyond VLSI</span>
+            <h2>Ideas outside the RTL</h2>
+          </div>
+        </div>
+        <div class="beyond-grid">
+          <article class="award-card">
+            <div class="mark" aria-hidden="true">↗</div>
+            <h3>Patent application</h3>
+            <p>Lead author of an application for an Autonomous Smart Shopping Cart, filed November 2025 and published January 2026.</p>
+          </article>
+          <article class="award-card">
+            <div class="mark" aria-hidden="true">✳</div>
+            <h3>Research paper</h3>
+            <p>Lead author of a paper on an ESP32 alcohol-detection system with engine locking.</p>
+          </article>
+          <article class="award-card">
+            <div class="mark" aria-hidden="true">★</div>
+            <h3>INNOSKILL 2025</h3>
+            <p>Second Prize for the Smart Shopping Cart with RFID and QR payment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <span class="eyebrow">Let’s connect</span>
+        <h2>Ready to make hardware work.</h2>
+        <p>
+          I’m looking for entry-level RTL Design or Design Verification roles.
+          If you’re building something interesting, I’d be glad to talk.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:manikantakavalaofc@gmail.com">Email me</a>
+          <a class="button" href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.linkedin.com/in/manikanta-kavala/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Manikanta Kavala</span>
+      <span>Designed for clarity, built with care.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
