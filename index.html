@@ -33,770 +33,596 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 85% 4%, rgba(84, 150, 106, 0.13), transparent 34rem),
+        radial-gradient(ellipse at 85% 10%, rgba(141, 224, 176, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(141, 224, 176, 0.04) 0%, transparent 50%),
         var(--bg);
       color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .wrap {
-      width: min(var(--max-width), calc(100% - 2.5rem));
-      margin-inline: auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      border-bottom: 1px solid rgba(41, 56, 50, 0.8);
-      background: rgba(11, 17, 16, 0.86);
-      backdrop-filter: blur(14px);
-    }
-
-    .nav {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .brand {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: color 160ms ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--accent);
-    }
-
-    .hero {
-      min-height: 580px;
-      display: grid;
-      align-items: center;
-      padding-block: 6rem 5rem;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    h1 {
-      max-width: 850px;
-      margin: 1.25rem 0;
-      font-size: clamp(2.8rem, 7vw, 5.6rem);
-      line-height: 1.02;
-      letter-spacing: -0.065em;
-    }
-
-    h1 em {
-      color: var(--accent);
-      font-style: normal;
-    }
-
-    .hero-copy {
-      max-width: 660px;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-    }
-
-    .hero-copy strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 2rem;
-    }
-
-    .button {
-      display: inline-flex;
-      min-height: 46px;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.1rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 650;
-      text-decoration: none;
-      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .button-primary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #0b1710;
-    }
-
-    .button-primary:hover {
-      background: #a5edc2;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem 1.5rem;
-      margin-top: 2.5rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .hero-meta span::before {
-      content: "•";
-      padding-right: 0.5rem;
-      color: var(--accent);
-    }
-
-    section {
-      padding-block: 5rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-heading h2 {
-      margin: 0.45rem 0 0;
-      font-size: clamp(1.8rem, 4vw, 2.65rem);
-      line-height: 1.15;
-      letter-spacing: -0.045em;
-    }
-
-    .section-heading p {
-      max-width: 430px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 2rem;
-    }
-
-    .about-text {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .about-text strong {
-      color: var(--text);
-    }
-
-    .focus-card,
-    .project-card,
-    .experience-card,
-    .award-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(23, 34, 31, 0.92), rgba(17, 26, 24, 0.8));
-    }
-
-    .focus-card {
-      padding: 1.4rem;
-    }
-
-    .focus-card h3 {
-      margin: 0 0 1rem;
-      font-size: 1rem;
-    }
-
-    .focus-card ul {
-      display: grid;
-      gap: 0.7rem;
-      margin: 0;
-      padding: 0;
-      color: var(--muted);
-      list-style: none;
-    }
-
-    .focus-card li::before {
-      content: "↗";
-      margin-right: 0.55rem;
-      color: var(--accent);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .project-card {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      min-height: 290px;
-      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .project-card:first-child {
-      grid-column: 1 / -1;
-      min-height: 245px;
+    /* ---------- ANIMATED BACKGROUND (chips & transistors) ---------- */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;       /* keep clicks working on content */
+      opacity: 0.55;
     }
 
-    .project-top {
+    /* content sits above the canvas */
+    .page-content {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: start;
-      justify-content: space-between;
-      gap: 1rem;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
-    .project-number {
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 750;
-      letter-spacing: 0.1em;
+    /* ---------- LAYOUT ---------- */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    .project-status {
-      color: var(--muted);
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    .project-card h3 {
-      margin: 1rem 0 0.55rem;
-      font-size: 1.3rem;
-      letter-spacing: -0.025em;
-    }
-
-    .project-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .project-card ul {
-      margin: 0.9rem 0 1.2rem;
-      padding-left: 1.15rem;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .project-card li + li {
-      margin-top: 0.35rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: auto;
-      padding-top: 1rem;
-    }
-
-    .tag {
-      padding: 0.3rem 0.6rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #c4d2ca;
-      font-size: 0.75rem;
-    }
-
-    .experience-card {
-      padding: 1.6rem;
-    }
-
-    .experience-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: baseline;
-    }
-
-    .experience-header h3 {
-      margin: 0;
-      font-size: 1.18rem;
-    }
-
-    .date {
-      color: var(--accent);
-      font-size: 0.86rem;
-      white-space: nowrap;
-    }
-
-    .experience-card .company {
-      margin: 0.2rem 0 0.8rem;
-      color: var(--muted);
-    }
-
-    .experience-card ul {
-      margin: 0;
-      padding-left: 1.15rem;
-      color: var(--muted);
-    }
-
-    .skills-layout {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .skill-group {
-      padding: 1.25rem;
-      border-left: 2px solid var(--accent);
-      background: rgba(23, 34, 31, 0.55);
-    }
-
-    .skill-group h3 {
-      margin: 0 0 0.6rem;
-      font-size: 0.95rem;
-    }
-
-    .skill-group p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .beyond-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .award-card {
-      padding: 1.3rem;
-    }
-
-    .award-card .mark {
-      color: var(--accent);
-      font-size: 1.35rem;
-    }
-
-    .award-card h3 {
-      margin: 0.65rem 0 0.4rem;
-      font-size: 1rem;
-    }
-
-    .award-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .contact {
-      padding-block: 5rem 6rem;
+    header {
+      padding: 4rem 0 2rem;
       text-align: center;
     }
 
-    .contact h2 {
-      margin: 0.6rem 0;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      letter-spacing: -0.055em;
+    header h1 {
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .contact p {
-      max-width: 580px;
+    header .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
       margin: 0 auto;
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+      text-align: left;
+      display: inline-block;
+    }
+
+    /* ---------- PROJECT CARDS ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      background: rgba(17, 26, 24, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.8rem 1.6rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(141, 224, 176, 0.08);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
       color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .contact .actions {
-      justify-content: center;
-    }
-
-    footer {
-      padding: 1.2rem 0;
+    /* ---------- CONTACT / SOCIAL LINKS ---------- */
+    .contact-section {
+      margin-top: auto;
+      padding: 4rem 0 3rem;
+      text-align: center;
       border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.82rem;
     }
 
-    footer .wrap {
+    .contact-section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0 0 2rem;
+      color: var(--text);
+    }
+
+    .social-links {
       display: flex;
-      justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
     }
 
-    @media (max-width: 700px) {
-      .nav {
-        min-height: 60px;
-      }
-
-      .nav-links {
-        gap: 0.8rem;
-      }
-
-      .nav-links a {
-        font-size: 0.78rem;
-      }
-
-      .hero {
-        min-height: 0;
-        padding-block: 5rem 4rem;
-      }
-
-      section {
-        padding-block: 3.8rem;
-      }
-
-      .section-heading {
-        display: block;
-      }
-
-      .section-heading p {
-        margin-top: 0.8rem;
-      }
-
-      .about-grid,
-      .project-grid,
-      .skills-layout,
-      .beyond-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card:first-child {
-        grid-column: auto;
-      }
-
-      .experience-header {
-        display: block;
-      }
-
-      .date {
-        display: block;
-        margin-top: 0.35rem;
-      }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 40px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
     }
 
-    @media (max-width: 420px) {
-      .wrap {
-        width: min(100% - 1.5rem, var(--max-width));
-      }
+    .social-btn:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(141, 224, 176, 0.15);
+    }
 
-      .brand {
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .social-btn.linkedin:hover { color: #0a66c2; border-color: #0a66c2; }
+    .social-btn.github:hover   { color: #fff; border-color: #fff; }
+    .social-btn.email:hover    { color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 1.5rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    /* responsive */
+    @media (max-width: 500px) {
+      .social-btn {
+        padding: 0.75rem 1.3rem;
         font-size: 0.9rem;
       }
-
-      .nav-links {
-        gap: 0.6rem;
-      }
-
-      .nav-links a {
-        font-size: 0.72rem;
-      }
-
-      footer .wrap {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
+      header .tagline {
+        font-size: 1rem;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">MK<span>.</span></a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero wrap" id="home">
-      <div>
-        <span class="eyebrow">RTL Design · Design Verification</span>
-        <h1>Hi, I’m Manikanta.<br />I build hardware that <em>holds up.</em></h1>
-        <p class="hero-copy">
-          Final-year ECE student at MRIU, class of 2027, building a career in
-          <strong>RTL design and verification</strong>. I write Verilog, then
-          try to break the design with self-checking SystemVerilog testbenches.
+  <!-- ========== ANIMATED CHIP / TRANSISTOR BACKGROUND ========== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ========== MAIN CONTENT (above canvas) ========== -->
+  <div class="page-content">
+
+    <header>
+      <div class="container">
+        <h1>Manikanta Kavala</h1>
+        <p class="tagline">
+          Final-year ECE student · RTL Design & Verification · Building reliable digital systems
         </p>
-        <div class="actions">
-          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
-          <a class="button" href="mailto:manikantakavalaofc@gmail.com">Get in touch</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="projects">
+        <div class="card">
+          <h3>RTL Design</h3>
+          <p>Parameterized FIFO, AXI-lite peripherals, and pipelined ALU using Verilog/SystemVerilog.</p>
         </div>
-        <div class="hero-meta" aria-label="Profile highlights">
-          <span>ECE · MRIU · 2027</span>
-          <span>APB · AHB · AXI-Lite</span>
-          <span>Open to entry-level roles</span>
+        <div class="card">
+          <h3>Verification</h3>
+          <p>UVM-based testbenches, coverage-driven verification, and assertion-based checks.</p>
+        </div>
+        <div class="card">
+          <h3>FPGA Prototyping</h3>
+          <p>Implementation of digital designs on Xilinx FPGAs with timing constraints and debug.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== CONTACT / SOCIAL LINKS ========== -->
+    <section class="contact-section">
+      <div class="container">
+        <h2>Let’s connect</h2>
+        <div class="social-links">
+          <!-- LinkedIn -->
+          <a
+            class="social-btn linkedin"
+            href="https://www.linkedin.com/in/manikanta-kavala/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn
+          </a>
+
+          <!-- GitHub -->
+          <a
+            class="social-btn github"
+            href="https://github.com/manikantakavala"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+
+          <!-- Email -->
+          <a
+            class="social-btn email"
+            href="mailto:manikanta.kavala@example.com"
+            aria-label="Send email"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/>
+              <path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/>
+            </svg>
+            Email
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">A little about me</span>
-            <h2>Design it. Verify it. Trust it.</h2>
-          </div>
-        </div>
-        <div class="about-grid">
-          <p class="about-text">
-            I’m an Electronics and Communication Engineering student at
-            Manav Rachna International Institute of Research and Studies.
-            I’m especially interested in the VLSI work where correctness is
-            measurable: <strong>RTL, bus protocols, clock-domain crossing,
-            assertions, and verification.</strong> My projects combine
-            synthesizable designs with tests that check real behavior—not just
-            whether the code compiles.
-          </p>
-          <aside class="focus-card">
-            <h3>Currently focused on</h3>
-            <ul>
-              <li>RTL design and verification</li>
-              <li>Self-checking testbenches</li>
-              <li>AMBA bus interfaces</li>
-              <li>Entry-level RTL / DV opportunities</li>
-            </ul>
-          </aside>
-        </div>
+    <footer>
+      <div class="container">
+        &copy; 2025 Manikanta Kavala — RTL Design & Verification
       </div>
-    </section>
+    </footer>
 
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Selected work</span>
-            <h2>Projects</h2>
-          </div>
-          <p>Protocol-focused RTL, tested with directed cases, scoreboards, and assertions.</p>
-        </div>
+  </div><!-- /.page-content -->
 
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-number">01 / BUS INTERFACE</span>
-              <span class="project-status">2026 · Ongoing</span>
-            </div>
-            <h3>APB Slave Interface</h3>
-            <p>
-              A Verilog register bank supporting APB Setup and Access
-              handshaking, wait states, and register read/write behavior.
-            </p>
-            <ul>
-              <li>Verified with 8 directed tests covering address decode, reset, wait states, and data integrity.</li>
-              <li>Added 3 SystemVerilog assertions for protocol and register behavior.</li>
-              <li>Synthesized in Vivado and reviewed LUT and FF utilization.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Verilog</span><span class="tag">SystemVerilog</span>
-              <span class="tag">APB</span><span class="tag">SVA</span><span class="tag">Vivado</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-number">02 / MEMORY TRANSFER</span>
-              <span class="project-status">2026 · Ongoing</span>
-            </div>
-            <h3>On-Chip Memory Transfer</h3>
-            <p>
-              An AHB-Lite slave memory paired with an AXI-Lite data transformer
-              for pipelined address and data phases.
-            </p>
-            <ul>
-              <li>13 checks passing in Icarus Verilog.</li>
-              <li>Reviewed 5 papers on AXI-to-AHB, AHB-Lite UVM, and AHB-to-APB bridges.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">AHB-Lite</span><span class="tag">AXI-Lite</span>
-              <span class="tag">Icarus Verilog</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-number">03 / CLOCK-DOMAIN CROSSING</span>
-              <span class="project-status">2026</span>
-            </div>
-            <h3>Asynchronous FIFO</h3>
-            <p>
-              An 8 × 8 asynchronous FIFO using Gray-code pointers and
-              two-flop synchronizers to safely transfer data across clock domains.
-            </p>
-            <ul>
-              <li>Scoreboard checked against a reference queue across 6 tests and 2 clock ratios.</li>
-              <li>Covered reset, full, empty, simultaneous read/write, and overflow/underflow conditions.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">CDC</span><span class="tag">Gray code</span>
-              <span class="tag">Scoreboard</span><span class="tag">SystemVerilog</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">What I’ve learned</span>
-            <h2>Experience</h2>
-          </div>
-        </div>
-        <article class="experience-card">
-          <div class="experience-header">
-            <h3>VLSI Design Intern</h3>
-            <span class="date">July 2025 – September 2025</span>
-          </div>
-          <p class="company">Internshala Trainings</p>
-          <ul>
-            <li>Completed training in CMOS logic, FPGA design, RTL simulation, and hardware verification.</li>
-            <li>Built and simulated RTL modules in Vivado.</li>
-            <li>Developed directed testbenches and debugged waveform anomalies.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Tools of the trade</span>
-            <h2>Technical skills</h2>
-          </div>
-        </div>
-        <div class="skills-layout">
-          <div class="skill-group">
-            <h3>HDLs & programming</h3>
-            <p>Verilog, SystemVerilog (working knowledge), C (basic)</p>
-          </div>
-          <div class="skill-group">
-            <h3>RTL design</h3>
-            <p>FSM design, synchronous and asynchronous FIFO design, clock-domain crossing, CMOS basics</p>
-          </div>
-          <div class="skill-group">
-            <h3>Verification</h3>
-            <p>Directed and self-checking testbenches, scoreboards, reference queues, waveform debugging, basic SVA</p>
-          </div>
-          <div class="skill-group">
-            <h3>Protocols & tools</h3>
-            <p>AMBA APB, AHB, AXI-Lite · Xilinx Vivado, GTKWave, Icarus Verilog, Git</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="beyond">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Beyond VLSI</span>
-            <h2>Ideas outside the RTL</h2>
-          </div>
-        </div>
-        <div class="beyond-grid">
-          <article class="award-card">
-            <div class="mark" aria-hidden="true">↗</div>
-            <h3>Patent application</h3>
-            <p>Lead author of an application for an Autonomous Smart Shopping Cart, filed November 2025 and published January 2026.</p>
-          </article>
-          <article class="award-card">
-            <div class="mark" aria-hidden="true">✳</div>
-            <h3>Research paper</h3>
-            <p>Lead author of a paper on an ESP32 alcohol-detection system with engine locking.</p>
-          </article>
-          <article class="award-card">
-            <div class="mark" aria-hidden="true">★</div>
-            <h3>INNOSKILL 2025</h3>
-            <p>Second Prize for the Smart Shopping Cart with RFID and QR payment.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <span class="eyebrow">Let’s connect</span>
-        <h2>Ready to make hardware work.</h2>
-        <p>
-          I’m looking for entry-level RTL Design or Design Verification roles.
-          If you’re building something interesting, I’d be glad to talk.
-        </p>
-        <div class="actions">
-          <a class="button button-primary" href="mailto:manikantakavalaofc@gmail.com">Email me</a>
-          <a class="button" href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button" href="https://www.linkedin.com/in/manikanta-kavala/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year"></span> Manikanta Kavala</span>
-      <span>Designed for clarity, built with care.</span>
-    </div>
-  </footer>
-
+  <!-- ========== CANVAS ANIMATION SCRIPT ========== -->
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, dpr;
+      let chips = [];
+      let transistors = [];
+      let animationFrameId;
+
+      // Configuration
+      const CHIP_COUNT = 7;
+      const TRANSISTOR_COUNT = 38;
+      const CHIP_COLORS = ['#1d3a2e', '#204433', '#193d2b', '#1a3a2c', '#18362a'];
+      const ACCENT_COLOR = '#8de0b0';
+      const TRANSISTOR_COLOR = 'rgba(141, 224, 176, 0.5)';
+
+      // ---------- Utility ----------
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      // ---------- Resize & DPR ----------
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Reposition / regenerate elements on resize (simple approach)
+        initChips();
+        initTransistors();
+      }
+
+      // ---------- Chip (rectangle with pins) ----------
+      class Chip {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(randomPos = true) {
+          this.w = rand(50, 110);
+          this.h = rand(30, 70);
+          this.x = randomPos ? rand(0, width) : rand(0, width);
+          this.y = randomPos ? rand(0, height) : rand(0, height);
+          this.speedX = rand(-0.35, 0.35);
+          this.speedY = rand(-0.25, 0.25);
+          this.color = CHIP_COLORS[Math.floor(Math.random() * CHIP_COLORS.length)];
+          this.pinCount = 4 + Math.floor(Math.random() * 5); // pins per side
+          this.rotation = rand(0, Math.PI * 2);
+          this.rotSpeed = rand(-0.002, 0.002);
+          this.glowPhase = rand(0, Math.PI * 2);
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.rotation += this.rotSpeed;
+
+          // wrap around
+          const m = 100;
+          if (this.x < -m) this.x = width + m;
+          if (this.x > width + m) this.x = -m;
+          if (this.y < -m) this.y = height + m;
+          if (this.y > height + m) this.y = -m;
+
+          this.glowPhase += 0.02;
+        }
+
+        draw(ctx) {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+
+          const glow = 0.15 + 0.1 * Math.sin(this.glowPhase);
+
+          // chip body
+          ctx.shadowColor = ACCENT_COLOR;
+          ctx.shadowBlur = 12 + 6 * Math.sin(this.glowPhase);
+          ctx.fillStyle = this.color;
+          ctx.strokeStyle = 'rgba(141, 224, 176, ' + (0.25 + glow) + ')';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(-this.w / 2, -this.h / 2, this.w, this.h, 5);
+          ctx.fill();
+          ctx.stroke();
+
+          // pins (small lines)
+          ctx.shadowBlur = 4;
+          ctx.strokeStyle = 'rgba(141, 224, 176, 0.35)';
+          ctx.lineWidth = 1.2;
+          const pinSpacingX = this.w / (this.pinCount + 1);
+          const pinSpacingY = this.h / (this.pinCount + 1);
+          const pinLen = 5;
+
+          // top & bottom pins
+          for (let i = 1; i <= this.pinCount; i++) {
+            const px = -this.w / 2 + i * pinSpacingX;
+            // top
+            ctx.beginPath();
+            ctx.moveTo(px, -this.h / 2);
+            ctx.lineTo(px, -this.h / 2 - pinLen);
+            ctx.stroke();
+            // bottom
+            ctx.beginPath();
+            ctx.moveTo(px, this.h / 2);
+            ctx.lineTo(px, this.h / 2 + pinLen);
+            ctx.stroke();
+          }
+
+          // left & right pins
+          for (let i = 1; i <= this.pinCount; i++) {
+            const py = -this.h / 2 + i * pinSpacingY;
+            // left
+            ctx.beginPath();
+            ctx.moveTo(-this.w / 2, py);
+            ctx.lineTo(-this.w / 2 - pinLen, py);
+            ctx.stroke();
+            // right
+            ctx.beginPath();
+            ctx.moveTo(this.w / 2, py);
+            ctx.lineTo(this.w / 2 + pinLen, py);
+            ctx.stroke();
+          }
+
+          // inner die (small square)
+          ctx.fillStyle = 'rgba(141, 224, 176, 0.08)';
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.roundRect(-this.w / 5, -this.h / 5, this.w / 2.5, this.h / 2.5, 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      // ---------- Transistor (simple symbol) ----------
+      class Transistor {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = rand(0, width);
+          this.y = rand(0, height);
+          this.size = rand(6, 16);
+          this.speedX = rand(-0.6, 0.6);
+          this.speedY = rand(-0.5, 0.5);
+          this.rotation = rand(0, Math.PI * 2);
+          this.rotSpeed = rand(-0.01, 0.01);
+          this.alpha = rand(0.15, 0.45);
+          this.pulsePhase = rand(0, Math.PI * 2);
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.rotation += this.rotSpeed;
+          this.pulsePhase += 0.03;
+
+          // wrap
+          const m = 50;
+          if (this.x < -m) this.x = width + m;
+          if (this.x > width + m) this.x = -m;
+          if (this.y < -m) this.y = height + m;
+          if (this.y > height + m) this.y = -m;
+        }
+
+        draw(ctx) {
+          const pulse = 0.5 + 0.5 * Math.sin(this.pulsePhase);
+          const alpha = this.alpha * (0.7 + 0.3 * pulse);
+
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+
+          ctx.strokeStyle = `rgba(141, 224, 176, ${alpha})`;
+          ctx.lineWidth = 1.3;
+          ctx.shadowColor = ACCENT_COLOR;
+          ctx.shadowBlur = 6 + 4 * pulse;
+
+          const s = this.size;
+
+          // Vertical line (channel)
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.9);
+          ctx.lineTo(0, s * 0.9);
+          ctx.stroke();
+
+          // Gate line
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.8, -s * 0.5);
+          ctx.lineTo(-s * 0.8, s * 0.5);
+          ctx.stroke();
+
+          // Source & Drain arms
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.4);
+          ctx.lineTo(s * 0.7, -s * 0.4);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.4);
+          ctx.lineTo(s * 0.7, s * 0.4);
+          ctx.stroke();
+
+          // Gate connection
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.8, 0);
+          ctx.lineTo(-s * 0.4, 0);
+          ctx.stroke();
+
+          // arrow (on source, to indicate NPN/PNP style)
+          ctx.fillStyle = `rgba(141, 224, 176, ${alpha + 0.1})`;
+          ctx.beginPath();
+          ctx.moveTo(s * 0.6, -s * 0.4);
+          ctx.lineTo(s * 0.35, -s * 0.55);
+          ctx.lineTo(s * 0.35, -s * 0.25);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      // ---------- RoundRect polyfill (if needed) ----------
+      if (!CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          if (w < 2 * r) r = w / 2;
+          if (h < 2 * r) r = h / 2;
+          this.moveTo(x + r, y);
+          this.arcTo(x + w, y, x + w, y + h, r);
+          this.arcTo(x + w, y + h, x, y + h, r);
+          this.arcTo(x, y + h, x, y, r);
+          this.arcTo(x, y, x + w, y, r);
+          this.closePath();
+          return this;
+        };
+      }
+
+      // ---------- Init / setup ----------
+      function initChips() {
+        chips = [];
+        for (let i = 0; i < CHIP_COUNT; i++) {
+          chips.push(new Chip());
+        }
+      }
+
+      function initTransistors() {
+        transistors = [];
+        for (let i = 0; i < TRANSISTOR_COUNT; i++) {
+          transistors.push(new Transistor());
+        }
+      }
+
+      // ---------- Main animation loop ----------
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw transistors first (behind chips)
+        for (const t of transistors) {
+          t.update();
+          t.draw(ctx);
+        }
+
+        // Draw chips
+        for (const c of chips) {
+          c.update();
+          c.draw(ctx);
+        }
+
+        // subtle scanline / grid effect (optional)
+        // (you can add more ambience here)
+
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      // ---------- Start / stop ----------
+      function start() {
+        resizeCanvas();
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        animate();
+      }
+
+      // ---------- Event listeners ----------
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      // Pause when tab hidden (optional, for performance)
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+          }
+        } else {
+          if (!animationFrameId) {
+            animate();
+          }
+        }
+      });
+
+      // ---------- Go ----------
+      start();
+
+      // Ensure canvas is ready before first paint
+      window.addEventListener('load', () => {
+        resizeCanvas();
+      });
+
+    })();
   </script>
+
 </body>
 </html>
