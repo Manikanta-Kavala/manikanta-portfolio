@@ -1,628 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Manikanta Kavala — final-year ECE student focused on RTL design and verification."
-  />
-  <title>Manikanta Kavala | RTL Design & Verification</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b1110;
-      --surface: #111a18;
-      --surface-light: #17221f;
-      --text: #edf4ef;
-      --muted: #a4b4ac;
-      --accent: #8de0b0;
-      --accent-dark: #193d2b;
-      --line: #293832;
-      --max-width: 1080px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 85% 10%, rgba(141, 224, 176, 0.06) 0%, transparent 55%),
-        radial-gradient(ellipse at 10% 90%, rgba(141, 224, 176, 0.04) 0%, transparent 50%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* ---------- ANIMATED BACKGROUND (chips & transistors) ---------- */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;       /* keep clicks working on content */
-      opacity: 0.55;
-    }
-
-    /* content sits above the canvas */
-    .page-content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* ---------- LAYOUT ---------- */
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    header {
-      padding: 4rem 0 2rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: clamp(2rem, 7vw, 3.4rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.5rem;
-      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 80%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header .tagline {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-      border-left: 2px solid var(--accent);
-      padding-left: 1rem;
-      text-align: left;
-      display: inline-block;
-    }
-
-    /* ---------- PROJECT CARDS ---------- */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin: 3rem 0;
-    }
-
-    .card {
-      background: rgba(17, 26, 24, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1.8rem 1.6rem;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(141, 224, 176, 0.08);
-    }
-
-    .card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.2rem;
-      color: var(--accent);
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* ---------- CONTACT / SOCIAL LINKS ---------- */
-    .contact-section {
-      margin-top: auto;
-      padding: 4rem 0 3rem;
-      text-align: center;
-      border-top: 1px solid var(--line);
-    }
-
-    .contact-section h2 {
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin: 0 0 2rem;
-      color: var(--text);
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.2rem;
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.8rem;
-      border-radius: 40px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 1rem;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-    }
-
-    .social-btn:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent);
-      transform: scale(1.03);
-      box-shadow: 0 0 20px rgba(141, 224, 176, 0.15);
-    }
-
-    .social-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    .social-btn.linkedin:hover { color: #0a66c2; border-color: #0a66c2; }
-    .social-btn.github:hover   { color: #fff; border-color: #fff; }
-    .social-btn.email:hover    { color: var(--accent); border-color: var(--accent); }
-
-    /* ---------- FOOTER ---------- */
-    footer {
-      text-align: center;
-      padding: 1.5rem 0 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--line);
-    }
-
-    /* responsive */
-    @media (max-width: 500px) {
-      .social-btn {
-        padding: 0.75rem 1.3rem;
-        font-size: 0.9rem;
-      }
-      header .tagline {
-        font-size: 1rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Manikanta Kavala — final-year ECE student focused on RTL design and verification." />
+<title>Manikanta Kavala | RTL Design &amp; Verification</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:dark;--bg:#0b2218;--card:rgba(15,48,34,.78);--text:#eef3e6;--muted:#9db8a6;--cu:#e3a66a;--sig:#f2dc7a;--line:#25513a;--hd:Sora,"Segoe UI",system-ui,sans-serif;--bd:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--bd);line-height:1.65}
+a{color:inherit}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1080px,calc(100% - 2.5rem));margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,34,24,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:800 1.15rem var(--hd);text-decoration:none;letter-spacing:-.03em}
+.brand b{color:var(--cu)}
+.nav div{display:flex;gap:1.4rem}
+.nav div a{color:var(--muted);font-size:.9rem;text-decoration:none}
+.nav div a:hover,.nav div a:focus-visible{color:var(--sig)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;min-height:86vh;padding-block:4rem}
+.tag-line{color:var(--sig);font-size:.9rem;margin:0}
+h1{font:800 clamp(2.5rem,6.2vw,4.9rem)/1.03 var(--hd);letter-spacing:-.05em;margin:1rem 0}
+h1 span{background:linear-gradient(90deg,var(--cu),var(--sig));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;color:var(--muted);font-size:1.1rem}
+.lead strong{color:var(--text);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.65rem 1.2rem;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:.92rem;text-decoration:none;background:rgba(15,48,34,.6);transition:transform .15s,border-color .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--cu)}
+.btn.p{background:var(--cu);border-color:var(--cu);color:#1a1208}
+.chipwrap{position:relative;width:100%;max-width:340px;margin-inline:auto}.chip{display:block;width:100%;filter:drop-shadow(0 0 40px rgba(242,220,122,.18))}.me{position:absolute;left:24%;top:24%;width:52%;height:52%;object-fit:cover;object-position:center 20%;border-radius:10px;border:2px solid var(--cu);box-shadow:0 0 24px rgba(227,166,106,.25)}
+.pins line{stroke:var(--cu);stroke-width:7;stroke-dasharray:5 8;animation:flow 1.6s linear infinite}
+.pins .r{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.die{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{stroke:var(--sig);fill:rgba(242,220,122,.12)}}
+section{position:relative;padding-block:4.5rem;border-top:1px solid var(--line)}
+section:not(.hero)::before,section:not(.hero)::after{content:"";position:absolute;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--cu)}
+section:not(.hero)::before{left:max(1.25rem,calc(50% - 540px))}
+section:not(.hero)::after{right:max(1.25rem,calc(50% - 540px))}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 var(--hd);letter-spacing:-.04em;margin:0 0 .5rem}
+.sub{color:var(--muted);max-width:560px;margin:0 0 2rem}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);backdrop-filter:blur(6px);padding:1.5rem}
+.about{display:grid;grid-template-columns:1.4fr .8fr;gap:1.5rem}
+.about p{margin:0;color:var(--muted);font-size:1.05rem}
+.about strong{color:var(--text)}
+.card h3{margin:0 0 .6rem;font:700 1.1rem var(--hd)}
+.card ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.card li+li{margin-top:.35rem}
+.card p{color:var(--muted);margin:0}
+.meta{display:flex;justify-content:space-between;gap:1rem;color:var(--cu);font-size:.82rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid2 .wide{grid-column:1/-1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tags span{padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;font-size:.76rem;color:#c9dcc9}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.6rem;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:.9rem .7rem;border:1px dashed var(--line);border-radius:10px;font-size:.88rem;color:var(--muted);background:rgba(15,48,34,.55)}
+.flow li::before{content:counter(s);display:block;font:700 1.3rem var(--hd);color:var(--line);margin-bottom:.2rem}
+.flow li.on{border:1px solid var(--cu);color:var(--text)}
+.flow li.on::before{color:var(--cu)}
+.flow li small{display:block;color:var(--muted);font-size:.74rem;margin-top:.2rem}
+.legend{margin-top:1rem;color:var(--muted);font-size:.85rem}
+.skill{border-left:2px solid var(--cu);padding:1rem 1.2rem;background:rgba(15,48,34,.55);border-radius:0 10px 10px 0}
+.skill h3{margin:0 0 .4rem;font:700 .98rem var(--hd)}
+.skill p{margin:0;color:var(--muted);font-size:.93rem}
+.contact{text-align:center;padding-block:5rem 6rem}
+.contact h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+.contact .sub{margin-inline:auto}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:860px;margin:2rem auto 0}
+.link{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.6rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.link:hover,.link:focus-visible{transform:translateY(-4px);border-color:var(--sig);box-shadow:0 0 30px rgba(242,220,122,.15)}
+.link svg{width:34px;height:34px;fill:none;stroke:var(--cu);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.link b{font:700 1.05rem var(--hd)}
+.link span{color:var(--muted);font-size:.84rem;word-break:break-all}
+footer{padding:1.2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;background:rgba(11,34,24,.8)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem}
+@media(max-width:820px){.hero,.about,.grid2,.grid3,.links{grid-template-columns:1fr}.hero{min-height:0}.chipwrap{max-width:240px;order:-1}.flow{grid-template-columns:repeat(2,1fr)}.nav div{gap:.8rem}.nav div a{font-size:.78rem}footer .wrap{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pins line,.die{animation:none}}
+</style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-  <!-- ========== ANIMATED CHIP / TRANSISTOR BACKGROUND ========== -->
-  <canvas id="bg-canvas"></canvas>
+<header class="top">
+<nav class="nav wrap" aria-label="Main navigation">
+<a class="brand" href="#home">MK<b>.</b>v</a>
+<div><a href="#about">About</a><a href="#projects">Projects</a><a href="#flow">Design flow</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</nav>
+</header>
 
-  <!-- ========== MAIN CONTENT (above canvas) ========== -->
-  <div class="page-content">
+<main>
+<section class="hero wrap" id="home" style="border-top:0">
+<div>
+<p class="tag-line">RTL design and design verification</p>
+<h1>I design hardware, then try to <span>break it.</span></h1>
+<p class="lead">I’m Manikanta, a final-year ECE student at MRIU (class of 2027). I write synthesizable <strong>Verilog</strong> and verify it with self-checking <strong>SystemVerilog</strong> testbenches, assertions and scoreboards.</p>
+<div class="row">
+<a class="btn p" href="#projects">See my projects</a>
+<a class="btn" href="#contact">Get in touch</a>
+</div>
+</div>
+<div class="chipwrap"><svg class="chip" viewBox="0 0 200 200" role="img" aria-label="Animated microchip illustration">
+<g class="pins" fill="none">
+<line x1="58" y1="22" x2="142" y2="22"/><line x1="58" y1="178" x2="142" y2="178" class="r"/>
+<line x1="22" y1="58" x2="22" y2="142" class="r"/><line x1="178" y1="58" x2="178" y2="142"/>
+</g>
+<rect x="38" y="38" width="124" height="124" rx="12" fill="#0f3022" stroke="#25513a" stroke-width="2"/>
+<rect class="die" x="62" y="62" width="76" height="76" rx="5" fill="rgba(227,166,106,.06)" stroke="#e3a66a" stroke-width="1.5"/>
+<path d="M74 84h18v-10M108 74v12h18M74 116h22v10M114 126v-14h12" fill="none" stroke="#f2dc7a" stroke-width="1.2" opacity=".7"/>
+<circle cx="46" cy="46" r="3" fill="#e3a66a"/>
+</svg>
+<img class="me" alt="Portrait of Manikanta Kavala" src="data:image/jpeg;base64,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" />
+</div>
+</section>
 
-    <header>
-      <div class="container">
-        <h1>Manikanta Kavala</h1>
-        <p class="tagline">
-          Final-year ECE student · RTL Design & Verification · Building reliable digital systems
-        </p>
-      </div>
-    </header>
+<section id="about"><div class="wrap">
+<h2>Design it. Verify it. Trust it.</h2>
+<p class="sub">Correctness you can measure is what draws me to VLSI.</p>
+<div class="about">
+<p>I study Electronics and Communication Engineering at Manav Rachna International Institute of Research and Studies. I enjoy the part of VLSI where a design is either right or provably wrong: <strong>RTL, bus protocols, clock-domain crossing, assertions and verification.</strong> My projects pair synthesizable designs with tests that check real behavior, not just whether the code compiles.</p>
+<aside class="card"><h3>Currently focused on</h3><ul><li>RTL design and verification</li><li>Self-checking testbenches</li><li>AMBA bus interfaces</li><li>Entry-level RTL / DV roles</li></ul></aside>
+</div>
+</div></section>
 
-    <main class="container">
-      <section class="projects">
-        <div class="card">
-          <h3>RTL Design</h3>
-          <p>Parameterized FIFO, AXI-lite peripherals, and pipelined ALU using Verilog/SystemVerilog.</p>
-        </div>
-        <div class="card">
-          <h3>Verification</h3>
-          <p>UVM-based testbenches, coverage-driven verification, and assertion-based checks.</p>
-        </div>
-        <div class="card">
-          <h3>FPGA Prototyping</h3>
-          <p>Implementation of digital designs on Xilinx FPGAs with timing constraints and debug.</p>
-        </div>
-      </section>
-    </main>
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Protocol-focused RTL, tested with directed cases, scoreboards and assertions.</p>
+<div class="grid2">
+<article class="card wide">
+<div class="meta"><span>Bus interface</span><span>2026 · ongoing</span></div>
+<h3 style="margin-top:.8rem">APB slave interface</h3>
+<p>A Verilog register bank supporting APB Setup and Access handshaking, wait states and register read/write behavior.</p>
+<ul><li>Verified with 8 directed tests covering address decode, reset, wait states and data integrity.</li><li>Added 3 SystemVerilog assertions for protocol and register behavior.</li><li>Synthesized in Vivado and reviewed LUT and FF utilization.</li></ul>
+<div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>APB</span><span>SVA</span><span>Vivado</span></div>
+</article>
+<article class="card">
+<div class="meta"><span>Memory transfer</span><span>2026 · ongoing</span></div>
+<h3 style="margin-top:.8rem">On-chip memory transfer</h3>
+<p>An AHB-Lite slave memory paired with an AXI-Lite data transformer for pipelined address and data phases.</p>
+<ul><li>13 checks passing in Icarus Verilog.</li><li>Reviewed 5 papers on AXI-to-AHB, AHB-Lite UVM and AHB-to-APB bridges.</li></ul>
+<div class="tags"><span>AHB-Lite</span><span>AXI-Lite</span><span>Icarus Verilog</span></div>
+</article>
+<article class="card">
+<div class="meta"><span>Clock-domain crossing</span><span>2026</span></div>
+<h3 style="margin-top:.8rem">Asynchronous FIFO</h3>
+<p>An 8 × 8 FIFO using Gray-code pointers and two-flop synchronizers to move data safely between clock domains.</p>
+<ul><li>Scoreboard checked against a reference queue across 6 tests and 2 clock ratios.</li><li>Covered reset, full, empty, simultaneous read/write and overflow/underflow.</li></ul>
+<div class="tags"><span>CDC</span><span>Gray code</span><span>Scoreboard</span><span>SystemVerilog</span></div>
+</article>
+</div>
+</div></section>
 
-    <!-- ========== CONTACT / SOCIAL LINKS ========== -->
-    <section class="contact-section">
-      <div class="container">
-        <h2>Let’s connect</h2>
-        <div class="social-links">
-          <!-- LinkedIn -->
-          <a
-            class="social-btn linkedin"
-            href="https://www.linkedin.com/in/manikanta-kavala/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
+<section id="flow"><div class="wrap">
+<h2>Where I work in the chip flow</h2>
+<p class="sub">Every chip travels this path. I spend my time on the first four stages and am learning the rest.</p>
+<ol class="flow">
+<li class="on">Spec<small>Protocol rules, registers</small></li>
+<li class="on">RTL<small>Verilog, FSMs, FIFOs</small></li>
+<li class="on">Lint and CDC<small>Gray code, synchronizers</small></li>
+<li class="on">Simulation<small>Testbench, SVA, scoreboard</small></li>
+<li>Synthesis<small>Vivado LUT/FF reports</small></li>
+<li>Timing (STA)<small>Setup and hold slack</small></li>
+<li>Layout<small>Place, route, GDSII</small></li>
+</ol>
+<p class="legend">Copper outline = hands-on in my projects. Verification effort often outweighs design effort in real chip teams, which is why I treat the testbench as a first-class deliverable.</p>
+</div></section>
 
-          <!-- GitHub -->
-          <a
-            class="social-btn github"
-            href="https://github.com/manikantakavala"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-            </svg>
-            GitHub
-          </a>
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<article class="card" style="margin-top:1.5rem">
+<div class="meta"><span>Internshala Trainings</span><span>July 2025 – September 2025</span></div>
+<h3 style="margin-top:.7rem">VLSI design intern</h3>
+<ul><li>Completed training in CMOS logic, FPGA design, RTL simulation and hardware verification.</li><li>Built and simulated RTL modules in Vivado.</li><li>Developed directed testbenches and debugged waveform anomalies.</li></ul>
+</article>
+</div></section>
 
-          <!-- Email -->
-          <a
-            class="social-btn email"
-            href="mailto:manikanta.kavala@example.com"
-            aria-label="Send email"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/>
-              <path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/>
-            </svg>
-            Email
-          </a>
-        </div>
-      </div>
-    </section>
+<section id="skills"><div class="wrap">
+<h2>Technical skills</h2>
+<div class="grid2" style="margin-top:1.5rem">
+<div class="skill"><h3>HDLs and programming</h3><p>Verilog, SystemVerilog (working knowledge), C (basic)</p></div>
+<div class="skill"><h3>RTL design</h3><p>FSM design, synchronous and asynchronous FIFOs, clock-domain crossing, CMOS basics</p></div>
+<div class="skill"><h3>Verification</h3><p>Directed and self-checking testbenches, scoreboards, reference queues, waveform debugging, basic SVA</p></div>
+<div class="skill"><h3>Protocols and tools</h3><p>AMBA APB, AHB, AXI-Lite · Xilinx Vivado, GTKWave, Icarus Verilog, Git</p></div>
+</div>
+</div></section>
 
-    <footer>
-      <div class="container">
-        &copy; 2025 Manikanta Kavala — RTL Design & Verification
-      </div>
-    </footer>
+<section id="beyond"><div class="wrap">
+<h2>Beyond RTL</h2>
+<div class="grid3" style="margin-top:1.5rem">
+<article class="card"><h3>Patent application</h3><p>Lead author of an application for an Autonomous Smart Shopping Cart, filed November 2025 and published January 2026.</p></article>
+<article class="card"><h3>Research paper</h3><p>Lead author of a paper on an ESP32 alcohol-detection system with engine locking.</p></article>
+<article class="card"><h3>INNOSKILL 2025</h3><p>Second prize for the Smart Shopping Cart with RFID and QR payment.</p></article>
+</div>
+</div></section>
 
-  </div><!-- /.page-content -->
+<section class="contact" id="contact"><div class="wrap">
+<h2>Let’s build something that works.</h2>
+<p class="sub">I’m looking for entry-level RTL design or design verification roles. Pick a channel below.</p>
+<!-- EDIT YOUR LINKS: replace the three href values below with your real profile URLs -->
+<div class="links">
+<a class="link" href="https://www.linkedin.com/in/manikanta-kavala/" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+<b>LinkedIn</b><span>manikanta-kavala</span></a>
+<a class="link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg>
+<b>GitHub</b><span>github.com/your-username</span></a>
+<a class="link" href="mailto:manikantakavalaofc@gmail.com">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+<b>Email</b><span>manikantakavalaofc@gmail.com</span></a>
+</div>
+</div></section>
+</main>
 
-  <!-- ========== CANVAS ANIMATION SCRIPT ========== -->
-  <script>
-    (function () {
-      const canvas = document.getElementById('bg-canvas');
-      const ctx = canvas.getContext('2d');
-      let width, height, dpr;
-      let chips = [];
-      let transistors = [];
-      let animationFrameId;
+<footer><div class="wrap"><span>© <span id="year"></span> Manikanta Kavala</span><span>Hand-routed with care.</span></div></footer>
 
-      // Configuration
-      const CHIP_COUNT = 7;
-      const TRANSISTOR_COUNT = 38;
-      const CHIP_COLORS = ['#1d3a2e', '#204433', '#193d2b', '#1a3a2c', '#18362a'];
-      const ACCENT_COLOR = '#8de0b0';
-      const TRANSISTOR_COLOR = 'rgba(141, 224, 176, 0.5)';
-
-      // ---------- Utility ----------
-      function rand(min, max) {
-        return Math.random() * (max - min) + min;
-      }
-
-      // ---------- Resize & DPR ----------
-      function resizeCanvas() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = width + 'px';
-        canvas.style.height = height + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        // Reposition / regenerate elements on resize (simple approach)
-        initChips();
-        initTransistors();
-      }
-
-      // ---------- Chip (rectangle with pins) ----------
-      class Chip {
-        constructor() {
-          this.reset(true);
-        }
-
-        reset(randomPos = true) {
-          this.w = rand(50, 110);
-          this.h = rand(30, 70);
-          this.x = randomPos ? rand(0, width) : rand(0, width);
-          this.y = randomPos ? rand(0, height) : rand(0, height);
-          this.speedX = rand(-0.35, 0.35);
-          this.speedY = rand(-0.25, 0.25);
-          this.color = CHIP_COLORS[Math.floor(Math.random() * CHIP_COLORS.length)];
-          this.pinCount = 4 + Math.floor(Math.random() * 5); // pins per side
-          this.rotation = rand(0, Math.PI * 2);
-          this.rotSpeed = rand(-0.002, 0.002);
-          this.glowPhase = rand(0, Math.PI * 2);
-        }
-
-        update() {
-          this.x += this.speedX;
-          this.y += this.speedY;
-          this.rotation += this.rotSpeed;
-
-          // wrap around
-          const m = 100;
-          if (this.x < -m) this.x = width + m;
-          if (this.x > width + m) this.x = -m;
-          if (this.y < -m) this.y = height + m;
-          if (this.y > height + m) this.y = -m;
-
-          this.glowPhase += 0.02;
-        }
-
-        draw(ctx) {
-          ctx.save();
-          ctx.translate(this.x, this.y);
-          ctx.rotate(this.rotation);
-
-          const glow = 0.15 + 0.1 * Math.sin(this.glowPhase);
-
-          // chip body
-          ctx.shadowColor = ACCENT_COLOR;
-          ctx.shadowBlur = 12 + 6 * Math.sin(this.glowPhase);
-          ctx.fillStyle = this.color;
-          ctx.strokeStyle = 'rgba(141, 224, 176, ' + (0.25 + glow) + ')';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(-this.w / 2, -this.h / 2, this.w, this.h, 5);
-          ctx.fill();
-          ctx.stroke();
-
-          // pins (small lines)
-          ctx.shadowBlur = 4;
-          ctx.strokeStyle = 'rgba(141, 224, 176, 0.35)';
-          ctx.lineWidth = 1.2;
-          const pinSpacingX = this.w / (this.pinCount + 1);
-          const pinSpacingY = this.h / (this.pinCount + 1);
-          const pinLen = 5;
-
-          // top & bottom pins
-          for (let i = 1; i <= this.pinCount; i++) {
-            const px = -this.w / 2 + i * pinSpacingX;
-            // top
-            ctx.beginPath();
-            ctx.moveTo(px, -this.h / 2);
-            ctx.lineTo(px, -this.h / 2 - pinLen);
-            ctx.stroke();
-            // bottom
-            ctx.beginPath();
-            ctx.moveTo(px, this.h / 2);
-            ctx.lineTo(px, this.h / 2 + pinLen);
-            ctx.stroke();
-          }
-
-          // left & right pins
-          for (let i = 1; i <= this.pinCount; i++) {
-            const py = -this.h / 2 + i * pinSpacingY;
-            // left
-            ctx.beginPath();
-            ctx.moveTo(-this.w / 2, py);
-            ctx.lineTo(-this.w / 2 - pinLen, py);
-            ctx.stroke();
-            // right
-            ctx.beginPath();
-            ctx.moveTo(this.w / 2, py);
-            ctx.lineTo(this.w / 2 + pinLen, py);
-            ctx.stroke();
-          }
-
-          // inner die (small square)
-          ctx.fillStyle = 'rgba(141, 224, 176, 0.08)';
-          ctx.shadowBlur = 0;
-          ctx.beginPath();
-          ctx.roundRect(-this.w / 5, -this.h / 5, this.w / 2.5, this.h / 2.5, 2);
-          ctx.fill();
-
-          ctx.restore();
-        }
-      }
-
-      // ---------- Transistor (simple symbol) ----------
-      class Transistor {
-        constructor() {
-          this.reset();
-        }
-
-        reset() {
-          this.x = rand(0, width);
-          this.y = rand(0, height);
-          this.size = rand(6, 16);
-          this.speedX = rand(-0.6, 0.6);
-          this.speedY = rand(-0.5, 0.5);
-          this.rotation = rand(0, Math.PI * 2);
-          this.rotSpeed = rand(-0.01, 0.01);
-          this.alpha = rand(0.15, 0.45);
-          this.pulsePhase = rand(0, Math.PI * 2);
-        }
-
-        update() {
-          this.x += this.speedX;
-          this.y += this.speedY;
-          this.rotation += this.rotSpeed;
-          this.pulsePhase += 0.03;
-
-          // wrap
-          const m = 50;
-          if (this.x < -m) this.x = width + m;
-          if (this.x > width + m) this.x = -m;
-          if (this.y < -m) this.y = height + m;
-          if (this.y > height + m) this.y = -m;
-        }
-
-        draw(ctx) {
-          const pulse = 0.5 + 0.5 * Math.sin(this.pulsePhase);
-          const alpha = this.alpha * (0.7 + 0.3 * pulse);
-
-          ctx.save();
-          ctx.translate(this.x, this.y);
-          ctx.rotate(this.rotation);
-
-          ctx.strokeStyle = `rgba(141, 224, 176, ${alpha})`;
-          ctx.lineWidth = 1.3;
-          ctx.shadowColor = ACCENT_COLOR;
-          ctx.shadowBlur = 6 + 4 * pulse;
-
-          const s = this.size;
-
-          // Vertical line (channel)
-          ctx.beginPath();
-          ctx.moveTo(0, -s * 0.9);
-          ctx.lineTo(0, s * 0.9);
-          ctx.stroke();
-
-          // Gate line
-          ctx.beginPath();
-          ctx.moveTo(-s * 0.8, -s * 0.5);
-          ctx.lineTo(-s * 0.8, s * 0.5);
-          ctx.stroke();
-
-          // Source & Drain arms
-          ctx.beginPath();
-          ctx.moveTo(0, -s * 0.4);
-          ctx.lineTo(s * 0.7, -s * 0.4);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(0, s * 0.4);
-          ctx.lineTo(s * 0.7, s * 0.4);
-          ctx.stroke();
-
-          // Gate connection
-          ctx.beginPath();
-          ctx.moveTo(-s * 0.8, 0);
-          ctx.lineTo(-s * 0.4, 0);
-          ctx.stroke();
-
-          // arrow (on source, to indicate NPN/PNP style)
-          ctx.fillStyle = `rgba(141, 224, 176, ${alpha + 0.1})`;
-          ctx.beginPath();
-          ctx.moveTo(s * 0.6, -s * 0.4);
-          ctx.lineTo(s * 0.35, -s * 0.55);
-          ctx.lineTo(s * 0.35, -s * 0.25);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.restore();
-        }
-      }
-
-      // ---------- RoundRect polyfill (if needed) ----------
-      if (!CanvasRenderingContext2D.prototype.roundRect) {
-        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
-          if (w < 2 * r) r = w / 2;
-          if (h < 2 * r) r = h / 2;
-          this.moveTo(x + r, y);
-          this.arcTo(x + w, y, x + w, y + h, r);
-          this.arcTo(x + w, y + h, x, y + h, r);
-          this.arcTo(x, y + h, x, y, r);
-          this.arcTo(x, y, x + w, y, r);
-          this.closePath();
-          return this;
-        };
-      }
-
-      // ---------- Init / setup ----------
-      function initChips() {
-        chips = [];
-        for (let i = 0; i < CHIP_COUNT; i++) {
-          chips.push(new Chip());
-        }
-      }
-
-      function initTransistors() {
-        transistors = [];
-        for (let i = 0; i < TRANSISTOR_COUNT; i++) {
-          transistors.push(new Transistor());
-        }
-      }
-
-      // ---------- Main animation loop ----------
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        // Draw transistors first (behind chips)
-        for (const t of transistors) {
-          t.update();
-          t.draw(ctx);
-        }
-
-        // Draw chips
-        for (const c of chips) {
-          c.update();
-          c.draw(ctx);
-        }
-
-        // subtle scanline / grid effect (optional)
-        // (you can add more ambience here)
-
-        animationFrameId = requestAnimationFrame(animate);
-      }
-
-      // ---------- Start / stop ----------
-      function start() {
-        resizeCanvas();
-        if (animationFrameId) cancelAnimationFrame(animationFrameId);
-        animate();
-      }
-
-      // ---------- Event listeners ----------
-      window.addEventListener('resize', () => {
-        resizeCanvas();
-      });
-
-      // Pause when tab hidden (optional, for performance)
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (animationFrameId) {
-            cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-          }
-        } else {
-          if (!animationFrameId) {
-            animate();
-          }
-        }
-      });
-
-      // ---------- Go ----------
-      start();
-
-      // Ensure canvas is ready before first paint
-      window.addEventListener('load', () => {
-        resizeCanvas();
-      });
-
-    })();
-  </script>
-
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(()=>{
+const c=document.getElementById("bg"),x=c.getContext("2d"),G=44,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,T=[],F=[],last=0;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function at(k,d){for(let j=0;j<k.seg.length;j++){if(d<=k.seg[j]){const a=k.p[j],b=k.p[j+1],f=d/k.seg[j];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}d-=k.seg[j]}return k.p[0]}
+function build(){
+const D=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+T=[];const n=Math.min(70,Math.floor(W*H/16000));
+for(let i=0;i<n;i++){
+let px=Math.round(Math.random()*W/G)*G,py=Math.round(Math.random()*H/G)*G,h=Math.random()<.5;const p=[[px,py]];
+for(let s=0,k=3+Math.floor(Math.random()*5);s<k;s++){const d=(Math.random()<.5?-1:1)*G*(1+Math.floor(Math.random()*4));h?px+=d:py+=d;h=!h;p.push([px,py])}
+const seg=[];let L=0;
+for(let j=1;j<p.length;j++){const l=Math.abs(p[j][0]-p[j-1][0])+Math.abs(p[j][1]-p[j-1][1]);seg.push(l);L+=l}
+if(L>0)T.push({p,seg,L,t:Math.random()*L,v:40+Math.random()*80})}
+F=[];for(let i=0;i<14;i++)F.push({x:Math.random()*W,y:Math.random()*H,v:6+Math.random()*10,s:.8+Math.random()*.8,r:Math.random()*6.28})}
+function mos(f){x.save();x.translate(f.x,f.y);x.rotate(f.r);x.scale(f.s,f.s);x.beginPath();
+x.moveTo(-14,0);x.lineTo(-6,0);x.moveTo(-6,-10);x.lineTo(-6,10);x.moveTo(-2,-10);x.lineTo(-2,10);
+x.moveTo(-2,-7);x.lineTo(10,-7);x.lineTo(10,-16);x.moveTo(-2,7);x.lineTo(10,7);x.lineTo(10,16);x.stroke();x.restore()}
+function frame(now){
+const dt=Math.min((now-last)/1000||0,.05);last=now;
+x.clearRect(0,0,W,H);const cu=css("--cu"),sg=css("--sig");
+x.lineWidth=1;x.strokeStyle=cu;x.globalAlpha=.14;
+for(const k of T){x.beginPath();k.p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+for(const q of[k.p[0],k.p[k.p.length-1]]){x.beginPath();x.arc(q[0],q[1],3,0,6.283);x.stroke()}}
+x.globalAlpha=.2;for(const f of F){mos(f);if(!rm){f.y-=f.v*dt;f.r+=dt*.1;if(f.y<-30){f.y=H+30;f.x=Math.random()*W}}}
+x.fillStyle=sg;
+for(const k of T){if(!rm)k.t=(k.t+k.v*dt)%k.L;
+for(let i=0;i<7;i++){const q=at(k,(k.t-i*7+k.L*2)%k.L);x.globalAlpha=.75*(1-i/7);x.beginPath();x.arc(q[0],q[1],2.3-i*.22,0,6.283);x.fill()}}
+x.globalAlpha=1;
+if(!rm)requestAnimationFrame(frame)}
+build();requestAnimationFrame(frame);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(rm)requestAnimationFrame(frame)},200)});
+})();
+</script>
 </body>
 </html>
